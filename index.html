@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday</title>
+    <link rel="stylesheet"href="style.css">
+    <style>
+@import url('https://fonts.googleapis.com/css2?family=Julee&display=swap');
+</style>
+</head>
+<body>
+
+     <!-- 1. LOCK SCREEN SECTION -->
+    <div class="lock-screen" id="lockScreen">
+        <div class="lock-card">
+            <div class="lock-icon">🔒</div>
+            <h2>Enter to Open</h2>
+            <p>type the secret password</p>
+            
+            <input type="password" id="passwordInput" placeholder="password">
+            <button id="unlockBtn">Unlock 💗</button>
+        </div>
+    </div>
+
+    <!-- 2. MAIN BIRTHDAY CONTENT SECTION -->
+    <div class="birthday-content" id="birthdayContent">
+        <h1>Happy Birthday, Velan 🎂</h1>
+        <p class="sub-title">My favorite person, today and always</p>
+        <div class="photo-grid">
+            <div class="photo-card">
+                <div class="photo-placeholder"><img src="img1.png"></div>
+                <p class="photo-caption">One day📷</p>
+            </div>
+            <div class="photo-card">
+                <div class="photo-placeholder"><img src="img2.png"></div>
+                <p class="photo-caption">Imagin Us❤️</p>
+            </div>
+            <div class="photo-card full-width">
+                <div class="photo-placeholder"><img src="img3.png"></div>
+                <p class="photo-caption">Manifesting✨ </p>
+            </div>
+        </div>
+
+        <h3 class="section-heading">Just for youu🎬</h3>
+        <div class="reels-container">
+            <a href="https://www.instagram.com/p/DXYPHkFSCHo/" target="_blank" class="reel-card">
+    
+    <div class="play-btn">▶</div>
+            <p
+    class="reel-title">Guess Your Gift??😉 </p>
+            <p
+    class="reel-sub">Click to watch</p>
+        </a>
+        <a
+    href="https://www.instagram.com/p/DYKfv56utb_/"
+    target="_blank" class="reel-card">
+        <div class="play-btn">▶</div>
+            <p
+    class="reel-title">Saved for You❤️</p>
+            <p
+    class="reel-sub">Click to watch</p>
+        </a>
+    </div>
+
+    <!-- ரீல்ஸ் கார்டுகளுக்கு கீழே இந்த மெசேஜ் பாக்ஸை போடுங்க -->
+<div class="love-message-card">
+    <p>Happy Birthday,Pretty boy!🤍
+
+I hope this year brings you happiness, success, and lots of beautiful memories. Thank you for being part of my life. If I ever hurt you with my words, I'm really sorry. I wish you nothing but the best. Have a wonderful birthday! 🎂❤️</p>
+</div>
+
+
+   <button id="secretBtn" class="tap-secret-btn" style="background-color: #E04873; color: white; border: none; border-radius: 20px; padding: 10px 25px; font-size: 16px; font-weight: bold; cursor: pointer; display: block; margin: 20px auto; box-shadow: 0 4px 15px rgba(224, 72, 115, 0.2);">💌 Tab here</button>
+
+<div id="secretContentSection" style="display: none; margin-top: 20px; text-align: center;">
+    
+    <h1 class="love-heading">I Love You</h1>
+    <p class="love-subtext">first time saying it out loud...</p>
+    <p class="love-subtext" style="margin-bottom: 25px;">and I mean it with everything I have ❤️</p>
+
+<script>
+  document.addEventListener("DOMContentLoaded", () => {
+    const container = document.body;
+    
+    // 15 குட்டி ஹார்ட்ஸ்களை உருவாக்கும் லாஜிக்
+    for (let i = 0; i < 15; i++) {
+      const heart = document.createElement('div');
+      heart.classList.add('small-heart');
+      heart.innerHTML = '❤️';
+
+      heart.style.left = Math.random() * 90 + 'vw';
+      heart.style.top = Math.random() * 80 + 'vh';
+      heart.style.animationDelay = Math.random() * 4 + 's';
+
+      container.appendChild(heart);
+    }
+  });
+</script>
+
+    <div class="game-container-box" style="background: #FFFDF9; border-radius: 15px; padding: 25px 20px; margin: 20px auto; max-width: 340px; box-shadow: 0 4px 20px rgba(224, 72, 115, 0.08); box-sizing: border-box;">
+        <h3 class="game-heading">🧩 arrange the letters</h3>
+        <p class="game-subheading">tap letters to spell out my reply...</p>
+        
+        <div class="letters-grid" id="lettersGrid"></div>
+        <div class="answer-box" id="answerBox"></div>
+        <button class="check-btn" id="checkBtn">Check ✓</button>
+    </div>
+
+</div>
+
+<div id="finalReelSection" style="display: none; text-align: center; margin-top: 20px;">
+    <p class="success-text" style="font-family: 'Georgia', serif; font-size: 16px; color: #E04873; font-weight: bold;">
+        🎉 Yayy! You found it
+    </p>
+</div>
+    <script>
+    const passwordInput = document.getElementById('passwordInput');
+    const unlockBtn = document.getElementById('unlockBtn');
+    const lockScreen = document.getElementById('lockScreen');
+    const birthdayContent = document.getElementById('birthdayContent');
+
+    unlockBtn.addEventListener('click', () => {
+        if (passwordInput.value === 'velan05') { 
+            lockScreen.style.display = 'none';
+            birthdayContent.style.display = 'block';
+        } else {
+            alert('Password wrong,Try again!');
+        }
+    });
+
+    passwordInput.addEventListener('keypress', (e) => {
+        if (e.key === 'Enter') {
+            unlockBtn.click();
+        }
+    });
+    // --- PUZZLE GAME CHECK LOGIC ---
+if (document.getElementById('checkBtn')) {
+    document.getElementById('checkBtn').addEventListener('click', function() {
+        const answerBox = document.getElementById('answerBox');
+        const userInput = answerBox ? answerBox.textContent.trim().replace(/\s+/g,' ').toUpperCase(): "";
+        
+        // Correct-ana answer-ஆனு செக் பண்ணுது
+        if (userInput === "LOVE YOU TOO") {
+            const finalReelSection = document.getElementById('finalReelSection');
+            if (finalReelSection) {
+                finalReelSection.style.display = 'block';
+            }
+            const instagramUrl = "https://www.instagram.com/p/DIjaD-7Csad/";
+            window.open(instagramUrl, '_blank');
+        } else {
+            alert("Not done yet, add more letters! 🧩");
+        }
+    });
+}
+
+// --- TAP FOR A SECRET & PUZZLE GENERATION LOGIC ---
+const secretBtn = document.getElementById('secretBtn');
+const secretContentSection = document.getElementById('secretContentSection');
+const lettersGrid = document.getElementById('lettersGrid');
+const answerBox = document.getElementById('answerBox');
+
+// "LOVE YOU TOO" spelling-ku thevaiyana letters (Dynamic-aa space management handle aagum)
+const puzzleLetters = ['O', 'L', 'O', 'V', 'T', 'E', 'U', 'O', 'Y', 'O'];
+
+if (secretBtn && secretContentSection) {
+    secretBtn.addEventListener('click', function() {
+        secretContentSection.style.display = 'block';
+        secretBtn.style.display = 'none';
+        // Grid-la letters-ai generate panrom
+        if (lettersGrid && lettersGrid.children.length === 0) {
+            puzzleLetters.forEach(letter => {
+                const tile = document.createElement('div');
+                tile.className = 'letter-tile';
+                tile.textContent = letter;
+                
+                tile.addEventListener('click', function() {
+                    if (answerBox) {
+                        // Click panna udane andha tile-ai appadiye grid-la irundhu hide panniduvom
+                        tile.style.visibility = 'hidden';
+                        
+                        // User click pannum letters-ai vechu "I LOVE YOU" space logic:
+                        let currentLength = answerBox.textContent.replace(/\s/g, "").length;
+                        
+                        // Mudhal letter (I) ku appram space, 5வது letter (LOVE) ku appram space
+                       if (currentLength === 4 || currentLength === 7) {
+                            answerBox.textContent += "  "; // visible space
+                        }
+                        
+                        answerBox.textContent += tile.textContent;
+                    }
+                });
+                lettersGrid.appendChild(tile);
+            });
+        }
+    });
+}
+
+// Reset Logic - Answer Box-ai click panna ellam pazhaya padi thirumba varum
+if (answerBox) {
+    answerBox.style.cursor = "pointer";
+    answerBox.addEventListener('click', function() {
+        answerBox.textContent = ""; 
+        // Hidden-aa pona ella tiles-ayum thirumba visible aakiduvom
+        const tiles = document.querySelectorAll('.letter-tile');
+        tiles.forEach(tile => {
+            tile.style.visibility = 'visible';
+        });
+    });
+} 
+
+</script>
+</body>
